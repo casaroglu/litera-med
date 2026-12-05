@@ -32,15 +32,16 @@ kuralı oluşturursanız o kuralın ölçütleri sunucuda saklanır; aşağıdak
 <li><b>Rastgele uygulama kimliği:</b> Uygulama ilk açılışta cihazınızda rastgele bir kimlik üretir (kişisel
 bilgi içermez; Ayarlar → Abonelik ekranında "Destek kimliği" olarak görünür). Bu kimlik, aboneliğinizi
 doğrulamak için RevenueCat'e ve kendi sunucu fonksiyonumuza (Supabase) gönderilir.</li>
-<li><b>Satın alma bilgisi:</b> Ödemeler tamamen Apple tarafından işlenir; kart bilgilerinize erişimimiz yoktur.
-Abonelik durumu (hangi planın etkin olduğu, bitiş tarihi) Apple'dan RevenueCat aracılığıyla alınır.</li>
+<li><b>Satın alma bilgisi:</b> Ödemeler tamamen Apple (App Store) ya da Google (Google Play) tarafından işlenir; kart bilgilerinize erişimimiz yoktur.
+Abonelik durumu (hangi planın etkin olduğu, bitiş tarihi) mağazadan RevenueCat aracılığıyla alınır.</li>
 <li><b>Üyeliğe bağlı uzmanlık alanları:</b> Bir Pro üyelik 2 uzmanlık alanını kapsar; seçtiğiniz alanlar
-rastgele kimliğinizle birlikte sunucumuzda saklanır ve üyelik sona erince silinir.</li>
+rastgele kimliğinizle birlikte sunucumuzda saklanır ve üyelik sona erince silinir. Notların tam çevirisini yalnızca
+kullanılan dillerde üretmek için, uygulamayı hangi dilde kullandığınız da bu kayda eklenir.</li>
 <li><b>Bildirimler (yalnızca siz açarsanız, Pro):</b> Bildirim kuralı oluşturursanız kuralınız (uzmanlık alanı,
 alt dal, dergi kartili, çalışma türü, anahtar kelimeler, sıklık ve saat), cihazınızın bildirim jetonu, saat
 diliminiz ve uygulama diliniz rastgele kimliğinizle birlikte sunucumuzda saklanır. Bu bilgiler yalnızca seçtiğiniz
 saatte yeni makale sayısını size bildirmek için kullanılır. Bildirim, kuralınızın adını ve yeni makale sayısını
-içerir; bildirimleri istediğiniz zaman uygulamadan ya da iPhone Ayarları'ndan kapatabilirsiniz.</li>
+içerir; bildirimleri istediğiniz zaman uygulamadan ya da telefonunuzun ayarlarından kapatabilirsiniz.</li>
 <li><b>Teknik kayıtlar:</b> Makale dosyaları indirilirken IP adresiniz, barındırma sağlayıcılarının sunucu
 kayıtlarında kısa süre teknik olarak görünebilir.</li>
 </ul>
@@ -52,10 +53,10 @@ satılmaz ve üçüncü kişilerle reklam amacıyla paylaşılmaz.</p>
 
 <h2>Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
 <ul>
-<li><b>Apple</b> – ödeme ve abonelik işlemleri</li>
+<li><b>Apple</b> (App Store) ve <b>Google</b> (Google Play) – ödeme ve abonelik işlemleri</li>
 <li><b>RevenueCat, Inc.</b> (ABD) – abonelik doğrulama</li>
 <li><b>Supabase</b> – makale dosyalarının barındırılması, abonelik kontrolü ve bildirim kurallarını saklayan sunucu fonksiyonları</li>
-<li><b>Expo (650 Industries, Inc.,</b> ABD<b>)</b> ve <b>Apple Push Notification hizmeti</b> – bildirimlerin cihazınıza iletilmesi</li>
+<li><b>Expo (650 Industries, Inc.,</b> ABD<b>)</b> ile <b>Apple Push Notification hizmeti</b> ve <b>Firebase Cloud Messaging</b> (Google) – bildirimlerin cihazınıza iletilmesi</li>
 </ul>
 <p>Bu sağlayıcıların sunucuları yurt dışında bulunabilir; aktarım yalnızca yukarıdaki amaçla ve
 sağlayıcıların sözleşmesel güvenceleri kapsamında yapılır.</p>
@@ -66,7 +67,7 @@ hiçbir kişisel veriniz dahil edilmez.</p>
 
 <h2>Saklama süresi</h2>
 <p>Üyeliğe bağlı alan bilgisi üyelik süresince saklanır ve üyelik sona erdiğinde silinir. Abonelik
-kayıtları, yasal yükümlülükler için gereken süre boyunca RevenueCat ve Apple tarafından tutulabilir. Bildirim
+kayıtları, yasal yükümlülükler için gereken süre boyunca RevenueCat ve Apple ve Apple ya da Google tarafından tutulabilir. Bildirim
 kuralları ve bildirim jetonu, tüm kurallarınızı sildiğinizde ya da üyeliğiniz sona erdiğinde silinir; geçersiz
 hâle gelen jetonlar otomatik olarak silinir.</p>
 
@@ -107,15 +108,16 @@ create a notification rule, that rule's criteria are stored on our server; see "
 <li><b>Random app ID:</b> On first launch the app generates a random identifier on your device (it contains no
 personal information and is shown as "Support ID" under Settings → Subscription). It is sent to RevenueCat and
 to our own server function (Supabase) to verify your subscription.</li>
-<li><b>Purchase information:</b> Payments are processed entirely by Apple; we never see your card details.
-Subscription status (active plan, expiry date) is received from Apple through RevenueCat.</li>
+<li><b>Purchase information:</b> Payments are processed entirely by Apple (App Store) or Google (Google Play); we never see your card details.
+Subscription status (active plan, expiry date) is received from the store through RevenueCat.</li>
 <li><b>Specialties linked to your membership:</b> One Pro membership covers 2 specialties; the specialties you
-choose are stored on our server with your random ID and deleted when the membership ends.</li>
+choose are stored on our server with your random ID and deleted when the membership ends. So that full note
+translations are produced only for the languages in use, the language you use the app in is added to this record.</li>
 <li><b>Notifications (only if you turn them on, Pro):</b> If you create a notification rule, the rule (specialty,
 subspecialty, journal quartile, study type, keywords, frequency and time), your device's notification token, time
 zone and app language are stored on our server with your random ID. They are used only to tell you, at the time you
 chose, how many new articles match. A notification contains the rule's name and the number of new articles; you can
-turn notifications off at any time in the app or in iPhone Settings.</li>
+turn notifications off at any time in the app or in your phone's settings.</li>
 <li><b>Technical logs:</b> When article files are downloaded, your IP address may briefly appear in the server
 logs of our hosting providers.</li>
 </ul>
@@ -127,10 +129,10 @@ sold, or shared for advertising.</p>
 
 <h2>Service providers and international transfers</h2>
 <ul>
-<li><b>Apple</b> – payments and subscriptions</li>
+<li><b>Apple</b> (App Store) and <b>Google</b> (Google Play) – payments and subscriptions</li>
 <li><b>RevenueCat, Inc.</b> (USA) – subscription verification</li>
 <li><b>Supabase</b> – hosting of article files and the server functions that check subscriptions and store notification rules</li>
-<li><b>Expo (650 Industries, Inc.,</b> USA<b>)</b> and the <b>Apple Push Notification service</b> – delivery of notifications to your device</li>
+<li><b>Expo (650 Industries, Inc.,</b> USA<b>)</b> with the <b>Apple Push Notification service</b> and <b>Firebase Cloud Messaging</b> (Google) – delivery of notifications to your device</li>
 </ul>
 <p>These providers may operate servers outside your country; transfers are limited to the purposes above and are
 covered by the providers' contractual safeguards.</p>
@@ -141,7 +143,7 @@ personal data is used in this process.</p>
 
 <h2>Retention</h2>
 <p>Specialties linked to a membership are kept while the membership is active and deleted when it ends.
-Subscription records may be retained by RevenueCat and Apple as required by law. Notification rules and the
+Subscription records may be retained by RevenueCat and by Apple or Google as required by law. Notification rules and the
 notification token are deleted when you delete all your rules or when your membership ends; tokens that become
 invalid are deleted automatically.</p>
 
